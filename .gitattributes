@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+data/online_shoppers_intention.csv -text
+ShopSense.html linguist-generated=true
+model.json linguist-generated=true
+checks.json linguist-generated=true
+docs/index.html linguist-generated=true

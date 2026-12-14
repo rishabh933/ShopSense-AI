@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShopSense AI v2 · Purchase prediction</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fb;color:#1c213b;font:15px/1.48 "Segoe UI",Arial,sans-serif;--pur:#6544dc;--light:#eeebff;--muted:#606a83;--line:#e4e6ef;--blue:#7050ea;--orange:#df6a3e}
+header{background:white;border-bottom:1px solid var(--line)}.wrap{width:min(1150px,94%);margin:auto}.row,nav,header .wrap,.brand,.tabs,.key{display:flex;align-items:center;gap:10px}.row,header .wrap{justify-content:space-between}header .wrap{min-height:74px}.brand{font-size:22px;font-weight:750;letter-spacing:-.9px}.brand span{color:var(--pur)}.brand svg{width:40px}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;background:white;border:1px solid var(--line);border-radius:9px;padding:9px 14px;font-size:14px;font-weight:600}button:hover,select:hover{border-color:#9583eb;color:var(--pur)}button.active,.pill{background:var(--light);color:var(--pur);border-color:transparent}nav button{border-color:transparent;color:var(--muted);padding:10px 16px}nav{gap:4px}.status,.pill,small,.note{font-size:13px;color:var(--muted)}.status:before{content:'';display:inline-block;background:#16ac83;box-shadow:0 0 0 4px #e3f8f1;border-radius:50%;width:8px;height:8px;margin-right:10px}
+main{padding:26px 0}h1,h2,h3,p{margin:0}h1{font-size:31px;letter-spacing:-1.15px}h2{font-size:19px;letter-spacing:-.45px}h3{font-size:15px}p,small,.note{color:var(--muted)}.intro{margin-bottom:22px}.grid{display:grid;grid-template-columns: .94fr 1.2fr;gap:22px;align-items:start}.card,.hero{background:white;border-radius:20px;padding:23px 26px;border:1px solid var(--line);box-shadow:0 3px 9px #28306504}.stack{display:grid;gap:18px;min-width:0}.tabs{background:#f4f5fa;padding:5px;border-radius:12px;margin:18px 0;gap:2px}.tabs button{background:none;color:#626984;flex:1;padding:8px 2px;border:0;font-size:13px}.tabs button.active{background:white;color:var(--pur);box-shadow:0 1px 5px #302d5e1a}.field{display:block;font-weight:600;font-size:14px;margin:14px 0}.field output{background:#f3f0ff;border-radius:7px;padding:3px 10px;color:var(--pur);font-variant-numeric:tabular-nums}input[type=range]{width:100%;appearance:none;height:6px;display:block;border-radius:4px;margin:12px 0 18px;cursor:pointer}input::-webkit-slider-thumb{appearance:none;width:17px;height:17px;background:white;border:4px solid var(--blue);border-radius:50%;box-shadow:0 1px 4px #2c188142}input::-moz-range-thumb{background:var(--blue);border:0}select{display:block;width:100%;margin-top:7px;font-weight:400}.choices{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}.choices label{font-weight:600;font-size:13px}details{margin:17px 0;border-block:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;font-size:14px}.primary{background:var(--pur);color:white;border-color:transparent}.primary:hover{background:#5532ce;color:white}.link{border:0;color:var(--pur);padding:6px 2px;background:none}.hero{position:relative;overflow:hidden;color:white;background:linear-gradient(117deg,#36227d,#6341da 60%,#8060f1);padding:26px 30px;border:0;min-height:196px}.hero>*{position:relative}.hero p{color:#eeeaff;font-size:14px}.hero strong{display:block;font-size:56px;line-height:1.22;letter-spacing:-2.5px}.hero .badge{display:inline-block;font-size:13px;background:#ffffff24;border:1px solid #ffffff3d;border-radius:20px;padding:4px 12px;margin:9px 0}.hero .wave{position:absolute;bottom:-35px;right:-15px;width:80%;opacity:.32}.ring{width:146px;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:9;stroke-linecap:round}.ring path{stroke:white;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}.key{font-size:12px;color:var(--muted);gap:16px;margin:16px 0}.key span:before{content:'';width:9px;height:9px;border-radius:3px;background:var(--blue);display:inline-block;margin-right:6px}.key span+span:before{background:var(--orange)}.bar{display:grid;grid-template-columns:33% 1fr 17%;align-items:center;gap:7px;font-size:14px;min-height:36px}.bar b{text-align:right;font-size:13px;font-variant-numeric:tabular-nums}.track{height:100%;display:flex;align-items:center;position:relative;background:linear-gradient(to right,transparent 49.65%,#dfe1ed 49.65% 50.35%,transparent 50.35%)}.track i{position:absolute;height:12px;border-radius:4px;background:var(--blue)}.note{padding:13px 15px;background:#f6f5fd;border-radius:11px;margin-top:15px}.note b{color:#453393}.pill{color:var(--pur);padding:5px 11px;border-radius:8px;font-weight:600}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.stats b{display:block;font-size:28px}.stats .card{padding:18px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin:15px 0}td,th{padding:12px 10px;white-space:nowrap;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:left}tr.focus{background:#f4f1ff;color:#5030b8;font-weight:600}.matrix td{font-size:20px;text-align:center;background:#fff1ec;border:3px solid white}.matrix td.good{background:#ece8ff}.matrix th{text-align:center}.wide .track{background:none}.wide .bar{grid-template-columns:34% 1fr 18%}footer{padding:18px 0 30px;color:var(--muted);font-size:12px}a{color:var(--pur)}[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.status{display:none}.stats{grid-template-columns:1fr 1fr}.wrap{width:min(650px,94%)}header .wrap{flex-wrap:wrap;padding:12px 0}nav{overflow:auto}nav button{padding:8px;font-size:13px;white-space:nowrap}.card,.hero{padding:18px}.ring{width:100px}.intro{align-items:start;flex-direction:column}.bar{font-size:12px}.bar b{font-size:11px}.choices{grid-template-columns:1fr 1fr}.choices label:first-child{grid-column:span 2}h1{font-size:26px}.hero strong{font-size:44px}.hero p{font-size:12px}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}button,nav,footer{display:none!important}.tabs button.active{display:block!important}.grid{grid-template-columns:1fr 1.15fr}.wrap{width:100%}.card,.hero{break-inside:avoid;padding:12px}.ring{width:88px}.bar{font-size:12px}body{zoom:.78}}
+nav{flex-wrap:wrap}nav button{padding:9px 11px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.facts div{background:#f6f7fc;border-radius:10px;padding:10px 14px}
+.facts b{display:block;font-size:17px}
+.facts div:last-child{grid-column:span 2}
+.caption{font-size:14px;margin-top:4px}
+#record button{margin:4px 0}#record .row:last-child{margin-top:14px}
+.hit,.hit b{color:#096448;background:#e3f9ef}.miss,.miss b{color:#9c4415;background:#fff1e3}
+#decision{background:white;border-radius:13px;padding:15px 20px;border:1px solid var(--line);font-size:14px}
+#decision b{color:#5637c4}
+#batch .row{flex-wrap:wrap}#batch input{max-width:100%;font-size:14px}
+#batch .stack,.grid>*{min-width:0}
+#batch .card{min-width:0}#batch .note{overflow-wrap:anywhere}
+button:disabled{opacity:.45;cursor:default}
+input::file-selector-button{cursor:pointer;border:0;background:#6544dc;color:white;font-weight:600;padding:12px 16px;border-radius:10px;margin-right:10px}
+@media(max-width:1050px){.status{display:none}header .wrap{flex-wrap:wrap;padding:12px 0}nav button{padding:8px}}
+@media(max-width:500px){.stats .card{padding:12px}.stats b{font-size:22px}.bar{grid-template-columns:33% 1fr 20%}.facts div{padding:9px}}
+</style>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" fill="#6544dc" rx="12"/><path d="M10 14h20l2 17H8zM15 16v-4a5 5 0 0110 0v4M14 26l4-4 4 2 5-6" stroke="white" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><div>ShopSense <span>AI</span></div></div><nav id="nav"></nav><span class="status">v2 · Ready</span></div></header>
+<main class="wrap"><div class="row intro"><div><h1 id="title"></h1><p id="sub"></p></div><button onclick="window.print()">Print report ↗</button></div>
+<section id="lab" class="grid"><div id="record" class="card"></div><div class="card" id="manual">
+<div class="row"><h2>Shopping session</h2><button class="link" onclick="manualSaved=saved=null;showAll=false;document.querySelector('details').open=false;preset(0)">↺ Reset</button></div>
+<div id="presets" class="tabs"></div>
+<div id="basic"></div>
+<div class="choices" id="choices"></div>
+<details id="advanced"><summary>More session details</summary><div id="extra"></div><small>Rates are averages for the pages visited. A bounce is a single-page visit. An exit is the last page of a visit.</small></details>
+<div class="row"><button class="primary" id="pin" onclick="pin()">Compare changes</button><button class="link" onclick="downloadCSV()">Export CSV ↓</button></div>
+<div id="compare" aria-live="polite"></div>
+</div><div class="stack"><div class="hero row"><svg class="wave" viewBox="0 0 500 190" id="wave"></svg>
+<div aria-live="polite"><p>Estimated purchase probability</p><strong id="score"></strong><div class="badge" id="label"></div><p id="cut"></p></div>
+<svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="51" stroke="#ffffff30"/><circle id="arc" cx="60" cy="60" r="51" stroke="white" pathLength="100"/><path transform="rotate(90 60 60)" d="M41 43h6l6 25h24l5-18H50M59 59l5-5 4 3 6-7M59 76a2 2 0 1 1-4 0 2 2 0 0 1 4 0M76 76a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg></div>
+<div id="decision"></div><div class="card"><div class="row"><h2>Why this prediction?</h2><span class="pill">SHAP</span></div>
+<div class="key"><span>Raises probability</span><span>Lowers probability</span></div>
+<div id="local"></div><div id="why" class="note"></div><button id="more" class="link" onclick="showAll=!showAll;render()">Show all factors ↓</button>
+</div></div></section>
+<section class="stack" id="batch" hidden>
+<div class="card"><div class="row"><h2>Customer records</h2><button onclick="csvDownload('sample-customers.csv',sample())">Download sample CSV ↓</button></div>
+<p>Choose a CSV or try 50 historical sessions. Processing stays on your device.</p><br>
+<div class="row"><input type="file" aria-label="Upload CSV" accept=".csv,text/csv" id="file" onchange="upload(this.files[0])"><button id="example" onclick="loadBatch(sample())">Try sample data →</button></div>
+<details><summary>CSV format and limits</summary><p>Use the nine sample headers in any order. Enter product time in seconds and rates as decimals from 0 to 0.2. Use whole counts, TRUE or FALSE for Weekend, New_Visitor, Returning_Visitor or Other, and Feb, Mar, May, June, Jul, Aug, Sep, Oct, Nov or Dec. Use UTF-8, one record per line, up to 25,000 rows and 8 MB. Additional columns are discarded. Results keep input order.</p></details>
+<div class="note" id="notice" role="status">The model uses the same cutoff as the predictor. Select Explain on any result to see all contributions.</div></div>
+<div id="results" class="stack"></div></section>
+<section id="other"  class="stack" hidden></section>
+<footer>ShopSense AI · Explainable E-Commerce Customer Purchase Prediction System &nbsp; / &nbsp; Random forest · Historical session estimates · <a href="https://doi.org/10.24432/C5F88Q" target="_blank">UCI Online Shoppers ↗</a></footer></main>
+<script>
+const D=/*MODEL*/null;
+
+// Tree-path-dependent Shapley values. Each leaf is a product of path factors.
+// A hidden feature follows training proportions (z), a known one follows x (o).
+// Integrate each marginal effect over the chance q of revealing another feature.
+// Five-point Gauss-Legendre is exact here (depth <= 9, degree <= 8).
+function explain(x){
+ const phi=Array(x.length-11).fill(0), z=Array(x.length).fill(1),o=z.slice(),path=[];
+ const points=[.046910077030668,.230765344947158,.5,.769234655052842,.953089922969332];
+ const weights=[.118463442528095,.239314335249683,.284444444444444,.239314335249683,.118463442528095];
+ let p=0;
+ for(const tree of D.trees){
+  function visit(index,matched){
+   const [f,t,left,right,count,value]=tree[index];
+   if(f<0){
+    if(matched)p+=value;
+    if(value===0)return;
+    for(let j=0;j<5;j++){
+     const q=points[j];
+     let product=value*weights[j];
+     for(const k of path)product*=z[k]*(1-q)+o[k]*q;
+     for(const k of path)phi[k<7?k:k<10?7:k<20?8:k-11]+=product*(o[k]-z[k])/(z[k]*(1-q)+o[k]*q);
+    }
+    return;
+   }
+   const fresh=!path.includes(f),a=z[f],b=o[f];
+   if(fresh)path.push(f);
+   for(const child of [left,right]){
+    const follows=(Math.fround(x[f])<=t)===(child===left);
+    z[f]=a*tree[child][4]/count;o[f]=follows?b:0;
+    visit(child,matched&&follows);
+   }
+   z[f]=a;o[f]=b;if(fresh)path.pop();
+  }
+  visit(0,true);
+ }
+ return {p:p/D.trees.length,phi:phi.map(v=>v/D.trees.length)};
+}
+const $=id=>document.getElementById(id),pct=v=>(v*100).toFixed(1)+'%',pp=v=>(v>0?'+':'')+(v*100).toFixed(2)+' pp';
+const names=['Product pages','Product time','Admin pages','Info pages','Bounce rate','Exit rate','Weekend','Visitor type','Month'];
+const scenarios=['Engaged shopper','Quick visit','Exploring'];
+const values=[[65,42,5,2,0,1,0,1,8],[2,1,0,0,15,18,0,0,0],[21,12,2,1,1,4,1,0,2]];
+const options=[['No','Yes'],['Returning','New visitor','Other'],D.months.map(r=>r[0])];
+if(D.scores[D.winner].extra)names.push('Seconds / page','Total pages');
+let saved=null,showAll=false,current;
+$('wave').innerHTML=Array.from({length:26},(_,i)=>'<path d="M0 '+(200+i*3)+' Q160 '+(5+i*6)+' 280 '+(100+i*3)+' T530 '+(10+i*5)+'" fill="none" stroke="white" stroke-width=".9"/>').join('');
+$('presets').innerHTML=scenarios.map((s,i)=>'<button onclick="preset('+i+')">'+s+'</button>').join('');
+for(const i of [0,1,5,2,3,4]){
+ $(i===0||i===1||i===5?'basic':'extra').innerHTML+='<label class="field"><span class="row">'+names[i]+'<output id="v'+i+'"></output></span><input type="range" id="x'+i+'" min="'+(i===0?1:0)+'" max="'+[150,120,24,20,20,20][i]+'" step="'+(i>=4?.1:1)+'" oninput="changed('+i+')"></label>';
+}
+for(const i of [7,8,6])$('choices').innerHTML+='<label>'+names[i]+'<select id="x'+i+'" onchange="changed('+i+')">'+options[i-6].map((o,j)=>'<option value="'+j+'">'+o+'</option>').join('')+'</select></label>';
+function preset(i){
+ values[i].forEach((v,k)=>$('x'+k).value=v);
+ changed(-1);
+}
+function changed(i){
+ if(+$('x4').value>+$('x5').value){
+  if(i===4)$('x5').value=$('x4').value;else $('x4').value=$('x5').value;
+ }
+ const a=names.slice(0,9).map((_,j)=>+$('x'+j).value);
+ [...$('presets').children].forEach((btn,j)=>btn.classList.toggle('active',values[j].every((v,k)=>a[k]===v)));
+ const display=a.map((v,k)=>k>=6?options[k-6][v]:v+(k===1?' min':k>=4?'%':''));
+ for(let j=0;j<6;j++){
+  $('v'+j).textContent=display[j];
+  const el=$('x'+j),w=100*(a[j]-el.min)/(el.max-el.min);
+  el.style.background='linear-gradient(to right,#7050ea '+w+'%,#e9e9f4 '+w+'%)';
+ }
+ const x=encode([a[0],a[1]*60,a[2],a[3],a[4]/100,a[5]/100,...a.slice(6)]);
+ current={...explain(x),display,x};render();
+}
+function bars(rows,diverging=false){
+ const scale=Math.max(...rows.map(r=>Math.abs(r[1])),1e-9);
+ return rows.map(([name,v,txt])=>{
+ const w=Math.abs(v)/scale*(diverging?50:100),c=v<0?'#cc572e':'#6242d5';
+ return '<div class="bar"><span>'+name+'</span><div class="track"><i style="width:'+w+'%;left:'+(diverging?(v<0?50-w:50):0)+'%;background:'+(v<0?'var(--orange)':'var(--blue)')+'"></i></div><b style="color:'+c+'">'+txt+'</b></div>';
+ }).join('');
+}
+function render(){
+ const {p,phi,display}=current,cut=D.scores[D.winner].threshold;
+ const scoreText=(p<cut&&pct(p)===pct(cut))?'&lt;'+pct(cut):(p>0&&pct(p)==='0.0%')?'&lt;0.1%':pct(p);
+ $('score').innerHTML=scoreText;$('arc').setAttribute('stroke-dasharray',(p*100)+' 100');
+ $('label').textContent=p>=cut?'Predicted purchase':'Predicted no purchase';
+ $('cut').textContent='Decision threshold · '+pct(cut);
+ $('decision').innerHTML='<b>'+(p>=cut?'At or above ':'Below ')+pct(cut)+'</b> · '+(p>=cut?'Flagged as a potential buyer.':'Predicted no purchase.')+' The cutoff was chosen on validation F1. A flag can occur below 50% and does not guarantee a sale.';
+ if(phi.length>9&&display.length===9)display.push(current.x[20].toFixed(1),current.x[21]);
+ const rows=phi.map((v,k)=>[names[k],v,pp(v),display[k]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+ $('local').innerHTML=bars(rows.slice(0,showAll?rows.length:5),true);
+ $('more').textContent=showAll?'Show top five ↑':'Show all factors ↓';
+ const [n,v,delta,val]=rows[0];
+ $('why').innerHTML='<b>'+n+' ('+val+')</b> has the largest effect, moving the estimate by '+delta+'. All effects shift the forest baseline from '+pct(D.base)+' to '+pct(p)+'.<br>pp = percentage points. Effects describe the model, not causes.';
+ $('pin').textContent=saved?'End comparison':'Compare changes';
+ const changes=saved?display.map((s,i)=>s===saved.display[i]?'':names[i]+' · '+saved.display[i]+' → '+s).filter(Boolean):[];
+ $('compare').innerHTML=saved?'<div class="note"><b>'+pct(saved.p)+' → '+pct(p)+' &nbsp; ('+pp(p-saved.p)+')</b><br>'+(changes.join('<br>')||'Baseline saved. Move a slider or try another session.')+'</div>':'';
+}
+function pin(){saved=saved?null:current;manualSaved=saved;render()}
+function downloadCSV(){
+ const data=['Feature,Value,SHAP_percentage_points',...names.map((n,i)=>[n,current.display[i],current.phi[i]*100].join(',')),'Baseline_percent,'+D.base*100,'Probability_percent,'+current.p*100,'Threshold_percent,'+D.scores[D.winner].threshold*100];
+ if(saved)data.push('Comparison_percent,'+saved.p*100);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data.join('\r\n')],{type:'text/csv'}));a.download='ShopSense-session.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+
+const pages=[['What-if','What-if analysis','Adjust a shopping session to see how each detail affects the prediction.'],['Insights','What drives the model?','Average impact across all held-out sessions, explained with TreeSHAP.'],['Models','Model comparison','Eight configurations evaluated on the same unseen sessions.'],['Dataset','Shopping behaviour','Explore the cleaned UCI Online Shoppers dataset.']];
+pages.push(['Customers','Customer prediction','Explore a random session from the 2,441 held-out records. Reveal what happened after reviewing the prediction.'],['Batch CSV','Batch prediction','Score many sessions at once and download the results.']);
+const menu=[4,5,0,1,2,3];
+$('nav').innerHTML=menu.map(i=>'<button onclick="page('+i+')">'+pages[i][0]+'</button>').join('');
+function stats(entries){return '<div class="stats">'+entries.map(([a,b])=>'<div class="card"><small>'+a+'</small><b>'+b+'</b></div>').join('')+'</div>'}
+function matrix(i){
+ const s=D.scores[i],[[tn,fp],[fn,tp]]=s.matrix;
+ $('matrix').innerHTML='<table class="matrix"><tr><th>Actual ↓</th><th>Predict no</th><th>Predict yes</th></tr><tr><th>No purchase</th><td class="good">'+tn+'</td><td>'+fp+'</td></tr><tr><th>Purchase</th><td>'+fn+'</td><td class="good">'+tp+'</td></tr></table><p>The model found '+tp+' of '+(tp+fn)+' purchases. It missed '+fn+' and raised '+fp+' false alarms.</p>';
+}
+function page(i,fromBatch=false){
+ if(i===4&&!fromBatch&&session?.source==='Batch CSV'){nextCustomer();return}
+ [...$('nav').children].forEach((b,j)=>b.classList.toggle('active',menu[j]===i));
+ $('title').textContent=pages[i][1];$('sub').textContent=pages[i][2];$('lab').hidden=i!==0&&i!==4;$('other').hidden=![1,2,3].includes(i);
+ $('manual').hidden=i!==0;$('record').hidden=i!==4;$('batch').hidden=i!==5;
+ if(i===0){saved=manualSaved;changed(-1)}
+ if(i===4){
+  saved=null;
+  if(session.source==='Batch CSV'){$('title').textContent='Batch session';$('sub').textContent='Inspect one result or load a random historical session.'}
+  showCustomer();
+  if(session.source==='Batch CSV')$('record').insertAdjacentHTML('beforeend','<button class="link" onclick="nextCustomer()">Load real customer ↻</button>');
+ }
+ if(i===1){
+ const ranked=D.importance.map((v,k)=>[names[k],v,(100*v).toFixed(2)+' pp']).sort((a,b)=>b[1]-a[1]);
+ $('other').innerHTML='<div class="grid"><div class="card wide"><h2>Global feature importance</h2><p>Mean absolute SHAP · percentage points</p><br>'+bars(ranked)+'</div><div class="stack"><div class="card"><h2>Reading this chart</h2><br><p><b>'+ranked[0][0]+'</b> moves the forest score the most on average. Its mean absolute contribution is '+ranked[0][2]+'. A longer bar means a larger effect in either direction.</p><br><p>For month and visitor type, we sum the encoded contributions for each session before taking absolute values.</p></div><div class="card"><h2>Try a controlled comparison</h2><br><p>Start with Engaged shopper. Select Compare changes, then increase exit rate to 18%. Watch the score and the local effects change together.</p><div class="note">These sessions are historical snapshots. A change in the model score does not prove that changing the website will increase sales.</div><br><button class="primary" onclick="page(0);preset(0);manualSaved=saved=current;render()">Start comparison →</button></div></div></div>';
+ }
+ if(i===2){
+ const s=D.scores[D.winner];
+ $('other').innerHTML=stats([['Forest accuracy',pct(s.accuracy)],['Forest precision',pct(s.precision)],['Forest recall',pct(s.recall)],['Forest F1',pct(s.f1)]])+
+ '<div class="card scroll"><h2>Test results · '+D.split[2]+' sessions</h2><table><tr><th>Model</th><th>Cutoff</th><th>Validation F1</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC AUC</th><th>Avg. precision</th></tr>'+D.scores.map((r,j)=>'<tr class="'+(j===D.winner?'focus':'')+'"><td>'+r.name+'</td>'+[r.threshold,r.validation,r.accuracy,r.precision,r.recall,r.f1].map(v=>'<td>'+pct(v)+'</td>').join('')+'<td>'+r.auc.toFixed(3)+'</td><td>'+r.ap.toFixed(3)+'</td></tr>').join('')+'</table><small>Purple marks the deployed forest. The original Random forest row is v1. The two numbers in tuned models show maximum depth and minimum leaf size. Added features are seconds per product page and total page count. Each threshold was selected on validation F1.</small></div><div class="grid"><div class="card"><h2>Confusion matrix</h2><select aria-label="Choose classifier" onchange="matrix(this.value)">'+D.scores.map((r,j)=>'<option value="'+j+'" '+(j===D.winner?'selected':'')+'>'+r.name+'</option>').join('')+'</select><div id="matrix"></div></div><div class="card"><h2>How v2 compares with v1</h2><br><p>The validation winner reduced test false alarms from 578 to 476 but missed 32 more purchases. Test F1 fell from 42.8% to 42.1%.</p><br><p>Always predicting no purchase achieves '+pct(D.majority)+' accuracy here and finds zero buyers. Precision measures how many flagged sessions bought something. Recall measures how many buyers we found. F1 balances both.</p><div class="note">We reserved '+D.split[0]+' training, '+D.split[1]+' validation and '+D.split[2]+' test sessions with similar class proportions. The forest averages '+D.trees.length+' trees. The cutoff is a classification rule, so a positive label can occur below 50%.</div></div></div>';matrix(D.winner);
+ }
+ if(i===3){
+ const chart=data=>bars(data.map(([n,c,b])=>[n.replace('_',' ')+' · '+c,b/c,pct(b/c)]));
+ $('other').innerHTML=stats([['Original sessions',D.raw.toLocaleString()],['Duplicates removed',D.raw-D.clean],['Purchases',D.sales.toLocaleString()],['Purchase rate',pct(D.sales/D.clean)]])+
+ '<div class="grid wide"><div class="card"><h2>Purchase rate by visitor type</h2><small>Visitor type · sessions</small><br><br>'+chart(D.visitors)+'<div class="note">Small groups can have unstable rates. These charts describe all '+D.clean+' cleaned sessions, including the test set.</div></div><div class="card"><h2>Purchase rate by month</h2><small>Recorded months only · sessions</small>'+chart(D.months)+'</div></div><div class="card"><h2>Data and scope</h2><br><p>Revenue is a yes/no outcome. We found '+D.missing+' missing values and removed exact duplicate rows. Nine inputs describe browsing activity and context. PageValues was excluded because its transaction history may reveal information unavailable when scoring. Whole-session statistics can also be unavailable early in a visit. A live deployment would require timestamped data and fresh validation.</p><br><small>C. Sakar & Y. Kastro (2018) · UCI Machine Learning Repository · CC BY 4.0 · Analysis generated with AI assistance.</small></div>';
+ }
+}
+/*SESSIONS*/
+preset(0);nextCustomer();
+</script></html>
+

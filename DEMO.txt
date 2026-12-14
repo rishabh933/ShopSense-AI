@@ -1,0 +1,29 @@
+ShopSense AI v2 | Two-minute exhibition demo
+
+Double-click ShopSense.html. No installation or internet is needed.
+
+1. Customers opens with a random real shopping session held out from training.
+   “The number identifies a line in the public dataset. We know what happened
+   historically, but the model only receives nine browsing details.”
+   Show the score and explain the 21% cutoff. A flagged session can be below
+   50%. It means the score crossed our decision threshold.
+
+2. Point to the SHAP bars. Purple raises the score and orange lowers it.
+   Click Reveal outcome. Explain whether it was correct or a false alarm
+   or missed purchase. Click Load real customer for another record.
+   Results vary. Most customers in this dataset did not buy anything.
+
+3. Open Batch CSV and click Try sample data. Show the 50 scored records,
+   choose Explain on a row, then Back to batch and Download results.
+   You can also upload sample-customers.csv from this folder.
+
+4. Open What-if and click Engaged shopper. Choose Compare changes.
+   Increase Exit rate from 1% to 18%. The score falls from 50.1% to
+   13.3% and the prediction changes. This shows how the model responds
+   to one input. It does not prove a causal effect.
+
+5. Insights shows the largest average effects. Models compares eight
+   configurations on the same split. The validation winner caught 229
+   out of 382 buyers. It reduced false alarms but missed more buyers than v1.
+   Mention that this is a historical demonstration and that development
+   was AI-assisted. No shopping website or live tracking is required.
